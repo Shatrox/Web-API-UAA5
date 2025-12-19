@@ -115,7 +115,27 @@ namespace WebAPI_UAA5.Controllers
         [HttpGet("{id}/participant")]
         public IActionResult GetParticipant(int id)
         {
-            throw new NotImplementedException();
+            // Verification of training
+            TrainingSession? trainingSession = _trainingService.GetSessionById(id);
+            if (trainingSession is null)
+            {
+                return NotFound();
+            }
+
+            IEnumerable<InfoSessionRegistration> registrations = _infoSessionService.GetParticipants(id);
+
+            var result = registrations.Select(r => new InfoSessionResponseDto
+            {
+
+                Id = r.Id,
+                Email = r.Email,
+                RegistrationDate = r.RegistrationDate,
+                NewsletterAuthorized = r.NewsletterAuthorized,
+                TrainingSessionId = r.TrainingSessionId
+
+            });
+
+            return Ok(result);
         }
     }
 }

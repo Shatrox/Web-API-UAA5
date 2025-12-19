@@ -3,7 +3,7 @@ using System.Data.Common;
 using WebAPI_UAA5.Services;
 
 // Connexion à la base de donnée
-const string CONNECTION_STRING = "...";
+const string CONNECTION_STRING = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=uaa5_db;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
 
 // Configuration de la WebAPI
 var builder = WebApplication.CreateBuilder(args);
