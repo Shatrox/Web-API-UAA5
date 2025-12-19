@@ -1,5 +1,4 @@
 using Microsoft.Data.SqlClient;
-using Scalar.AspNetCore;
 using System.Data.Common;
 using WebAPI_UAA5.Services;
 
@@ -32,8 +31,9 @@ builder.Services.AddCors(options =>
 // - Ajout des controllers
 builder.Services.AddControllers();
 
-// - OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// - Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // - Génération de l'app
 var app = builder.Build();
@@ -43,8 +43,8 @@ var app = builder.Build();
 // - OpenAPI (en mode DEV)
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // - Utilisation des cors
